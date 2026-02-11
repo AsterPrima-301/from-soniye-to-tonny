@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Tonny ✨</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        overflow: hidden;
+        font-family: "Courier New", monospace;
+        background-color: #0d1b2a;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .stars {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 0;
+    }
+
+    .star {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: white;
+        border-radius: 50%;
+        opacity: 0.8;
+        animation: twinkle 2s infinite alternate;
+    }
+
+    @keyframes twinkle {
+        from { opacity: 0.3; transform: scale(0.5);}
+        to { opacity: 1; transform: scale(1.2);}
+    }
+
+    .card {
+        position: relative;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(15px);
+        padding: 40px;
+        border-radius: 25px;
+        max-width: 700px;
+        text-align: center;
+        box-shadow: 0 0 40px rgba(173, 216, 230, 0.15);
+        z-index: 1;
+        display: none;
+    }
+
+    .name {
+        font-size: 32px;
+        font-weight: bold;
+        color: #a5d8ff;
+        animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px #a5d8ff; }
+        to { text-shadow: 0 0 30px #74c0fc; }
+    }
+
+    p {
+        line-height: 1.8;
+        font-size: 16px;
+        margin-top: 20px;
+        color: #e3f2fd;
+        opacity: 0;
+    }
+
+    .heart {
+        margin-top: 25px;
+        font-size: 22px;
+        animation: pulse 2s infinite;
+        opacity: 0;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+        100% { transform: scale(1); }
+    }
+
+    .enter-prompt {
+        font-size: 18px;
+        color: #74c0fc;
+        position: absolute;
+        bottom: 40px;
+        text-align: center;
+        width: 100%;
+        z-index: 1;
+        animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+        0%, 50%, 100% { opacity: 1; }
+        25%, 75% { opacity: 0; }
+    }
+
+    .reveal-btn {
+        margin-top: 25px;
+        padding: 10px 20px;
+        background-color: #22c55e;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-family: "Courier New", monospace;
+        font-size: 16px;
+        color: #fff;
+    }
+
+    .reveal-btn:hover {
+        background-color: #16a34a;
+    }
+
+    .flirty-message {
+        margin-top: 15px;
+        opacity: 0;
+    }
+
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="enter-prompt">Press Enter to reveal your message...</div>
+
+<div class="card" id="card">
+    <div class="name">Tonny ✨</div>
+
+    <!-- Short lyric excerpt -->
+    <p id="lyric">“You don’t have to say you love me…”</p>
+
+    <!-- Smooth, playful paragraph inspired by his love for the song -->
+    <p id="line1">That line always hits me .. there’s something about it that feels so honest, quiet, and kind of magical. Just like how I feel about you when you get lost in *Constellations*, and I can’t help but smile thinking about your little universe of music and warmth.</p>
+
+    <p id="line2">It’s like the stars are whispering secrets only we understand  calm, subtle, and full of little sparks that make me feel… well, a little giddy 😏.</p>
+    
+    <p id="line3">Just like stars shining quietly, I hope you feel our little connection in the same magical way.</p>
+    <p id="line4">I’m glad we talked  today  but there’s always a part of me that lights up when I think of you.</p>
+
+    <!-- Flirty new paragraph -->
+    <button class="reveal-btn" id="revealBtn">Press for Saturday Surprise 😉</button>
+    <p class="flirty-message" id="flirty">
+        I cannot wait to lie on your chest and be held in your arms this Saturday.  
+        I want you… and I will come!  
+        You should make the setup extra romantic a nice movie get some drinks, snacks and lots of food because my appetite is massive 😏.  
+        So tell me, on a scale of 1–10, how much are you waiting for me? 🔥
+    </p>
+
+    <div class="heart" id="heart">💙</div>
+</div>
+
+<script>
+    // Twinkling stars
+    const starContainer = document.getElementById('stars');
+    for(let i=0; i<150; i++){
+        let star = document.createElement('div');
+        star.className = 'star';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.animationDuration = (Math.random() * 3 + 1) + 's';
+        starContainer.appendChild(star);
+    }
+
+    // Enter key to reveal card
+    document.addEventListener('keydown', function(e){
+        if(e.key === 'Enter'){
+            document.getElementById('card').style.display = 'block';
+            document.querySelector('.enter-prompt').style.display = 'none';
+            fadeInLines();
+        }
+    });
+
+    function fadeInLines(){
+        const lines = [
+            document.getElementById('lyric'),
+            document.getElementById('line1'),
+            document.getElementById('line2'),
+            document.getElementById('line3'),
+            document.getElementById('line4')
+        ];
+        lines.forEach((line, index) => {
+            setTimeout(()=> {
+                line.style.transition = 'opacity 1.8s';
+                line.style.opacity = 1;
+            }, index * 1800);
+        });
+
+        // Heart shows last
+        setTimeout(()=> {
+            const heart = document.getElementById('heart');
+            heart.style.transition = 'opacity 2s';
+            heart.style.opacity = 1;
+        }, lines.length * 1800);
+    }
+
+    // Reveal flirty paragraph when button clicked
+    const btn = document.getElementById('revealBtn');
+    btn.addEventListener('click', function(){
+        const flirty = document.getElementById('flirty');
+        flirty.style.transition = 'opacity 2s';
+        flirty.style.opacity = 1;
+        btn.style.display = 'none';
+    });
+</script>
+
+</body>
+</html>
